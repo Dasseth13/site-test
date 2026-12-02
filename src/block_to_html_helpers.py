@@ -3,8 +3,8 @@ from typing_extensions import final
 from blocktype import BlockType
 from htmlnode import HTMLNode
 from split_delimiter import text_to_textnodes
-from src.leafnode import LeafNode
-from src.parentnode import ParentNode
+from leafnode import LeafNode
+from parentnode import ParentNode
 from textnode import TextNode, TextType, text_node_to_html_node
 
 def header_to_text(block: str) -> tuple[str, int]:

@@ -10,7 +10,6 @@ class BlockType(Enum):
     ORDERED_LIST = "ordered_list"
 
 def block_to_block_type(block: str) -> BlockType:
-    block = block.strip()
     matches = re.findall(r"#{1,6} .", block)
     if len(matches) != 0:
         return BlockType.HEADING

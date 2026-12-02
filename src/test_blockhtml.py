@@ -1,5 +1,5 @@
 import unittest
-from extract_block_markdown import markdown_to_html_node
+from extract_block_markdown import markdown_to_html_node, extract_header
 from htmlnode import HTMLNode
 from leafnode import LeafNode
 from textnode import TextNode, TextType
@@ -38,3 +38,8 @@ the **same** even with inline stuff
             html,
             "<div><pre><code>This is text that _should_ remain\nthe **same** even with inline stuff\n</code></pre></div>",
         )
+
+    def text_extract_header(self):
+        md = "# hello"
+        header = extract_header(md)
+        self.assertEqual(header, "hello")

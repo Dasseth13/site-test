@@ -24,3 +24,13 @@ def markdown_to_html_node(markdown: str) -> ParentNode:
         all_nodes.append(html_block)
 
     return ParentNode(tag="div", children=all_nodes)
+
+def extract_header(markdown: str) -> str:
+    if markdown[0:2] == "# ":
+        blocks = markdown.split("\n")
+        header_block = blocks[0]
+        header_block = header_block.strip("#")
+        header_block = header_block.strip()
+        return header_block
+
+    raise ValueError("header not found")
