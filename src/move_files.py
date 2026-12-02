@@ -37,7 +37,7 @@ def generate_page(from_path: str, template_path: str, dest_path: str, basepath: 
 
     new_content1 = template_content.replace("{{ Title }}", title)
     new_content2 = new_content1.replace("{{ Content }}", from_html)
-    new_content3 = new_content2.replace('href="/', f'href="/{basepath}')
+    new_content3 = new_content2.replace('href="/', f'href="{basepath}')
     final_content = new_content3.replace('src="/', f'src="{basepath}')
 
     split_path = dest_path.split("/")

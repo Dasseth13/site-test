@@ -7,15 +7,12 @@ import shutil
 
 def main() -> None:
     basepath = ""
-    if len(sys.argv) == 0:
+    if len(sys.argv) == 1:
         basepath = "/"
     else:
         basepath = sys.argv[1]
 
     print(basepath)
-
-    text = TextNode("This is some anchor text", TextType.LINK, "https://boot.dev")
-    print(text)
     docs = "docs/"
     static = "static/"
 
